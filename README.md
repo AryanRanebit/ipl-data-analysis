@@ -18,6 +18,8 @@ matches - verified from the dataset fields).
   Venue and season chasing/defending tables:
   [venue and chasing findings](docs/venue-and-chasing-analysis.md).
   Scoring rate by season: `src/analyze_scoring.py`.
+  Phase analysis (powerplay, middle, death overs):
+  [phase findings](docs/phase-analysis.md).
 - Stage 3 (done): [chart gallery](docs/chart-gallery.md) with ten charts -
   season coverage, outcomes, player rankings, team win shares, toss impact
   and strategy, venue chasing shares and scoring rate - plus the closing
