@@ -45,13 +45,15 @@ python src/analyze_bowling.py # bowler wickets overall and by season
 python src/analyze_teams_toss.py # team win rates and toss impact
 python src/analyze_venues.py # exact venue labels and season chasing outcomes
 python src/analyze_scoring.py # scoring rate by season
+python src/analyze_phases.py # powerplay/middle/death rates and powerplay win shares
 python src/plot_analysis.py  # ten headless PNG charts from the frozen snapshot
 python -m pytest -q          # calculation and snapshot checks
 ```
 
 To reproduce only the analysis, skip the download/build commands and run
-`python src/analyze.py`, `python src/analyze_bowling.py` and
-`python src/analyze_teams_toss.py`, `python src/analyze_venues.py` and `python src/analyze_scoring.py` on the committed CSVs. Fetching and rebuilding may
+`src/analyze.py`, `src/analyze_bowling.py`, `src/analyze_teams_toss.py`,
+`src/analyze_venues.py`, `src/analyze_scoring.py` and `src/analyze_phases.py`
+on the committed CSVs. Fetching and rebuilding may
 change the snapshot, so review any data changes before replacing it.
 
 The processed CSVs under `data/processed/` are the frozen snapshot this
@@ -66,6 +68,7 @@ project's results are computed from.
 - `src/analyze_teams_toss.py` - team win rates and toss-win splits
 - `src/analyze_venues.py` - venue and season chasing/defending outcomes
 - `src/analyze_scoring.py` - scoring rate by season
+- `src/analyze_phases.py` - powerplay/middle/death rates by season and era, powerplay-score win shares
 - `src/plot_analysis.py` - reproducible headless chart gallery
 - `tests/` - examples, input checks and independent CSV recounts
 
@@ -75,6 +78,7 @@ project's results are computed from.
 - `docs/bowling-analysis.md` - bowling findings, wicket-credit rules and limits
 - `docs/team-and-toss-analysis.md` - team win rates, toss findings and limits
 - `docs/venue-and-chasing-analysis.md` - venue labels, chasing outcomes and limits
+- `docs/phase-analysis.md` - phase rates by era, powerplay-score win shares and limits
 - `docs/chart-gallery.md` - chart previews, definitions and reproduction steps
 - `docs/final-findings.md` - closing measured findings, limits and resume bullet
 - `figures/` - ten generated PNG charts, not live IPL records
