@@ -4,11 +4,12 @@ from pathlib import Path
 import sys
 
 import pandas as pd
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from analyze_phases import (phase_deliveries, phase_rates_by_season,
-                            powerplay_score_vs_win)
+from analyze_phases import (phase_deliveries, phase_rates_by_period,
+                            phase_rates_by_season, powerplay_score_vs_win)
 
 
 def make():
@@ -52,6 +53,44 @@ def test_powerplay_bands():
     # Match 1: A scored 7 in the powerplay and won. Match 2: B scored 50 and won.
     got = t.set_index("pp_band")["bat_first_wins"].to_dict()
     assert got == {"under 45": 1, "45-54": 1}
+
+
+def test_period_rates_weight_by_balls_not_averaged_season_rates():
+    rates = pd.DataFrame({
+        "season": [2010, 2012], "phase": ["powerplay", "powerplay"],
+        "runs": [60, 900], "legal_balls": [50, 150], "wickets": [1, 9],
+        "runs_per_over": [7.2, 36.0], "wickets_per_10_overs": [1.2, 3.6],
+    })
+    row = phase_rates_by_period(rates).iloc[0]
+    assert (row["period"], row["runs"], row["legal_balls"]) == ("2008-2016", 960, 200)
+    # 960 runs off 200 legal balls. Averaging the two season rates would give 21.6.
+    assert row["runs_per_over"] == 28.8
+    assert row["wickets_per_10_overs"] == 3.0
+
+
+def test_period_rates_reject_a_season_outside_the_documented_periods():
+    rates = pd.DataFrame({
+        "season": [2027], "phase": ["powerplay"], "runs": [1],
+        "legal_balls": [1], "wickets": [0], "runs_per_over": [6.0],
+        "wickets_per_10_overs": [0.0],
+    })
+    with pytest.raises(ValueError):
+        phase_rates_by_period(rates)
+
+
+def test_period_rates_match_the_committed_tables():
+    season = pd.read_csv(ROOT / "results/phase_rates_by_season.csv")
+    period = pd.read_csv(ROOT / "results/phase_rates_by_period.csv")
+    pd.testing.assert_frame_equal(
+        phase_rates_by_period(season).astype({"period": str, "phase": str}), period)
+    # Every run, legal ball and wicket in the season table survives the grouping.
+    assert period["runs"].sum() == season["runs"].sum()
+    assert period["legal_balls"].sum() == season["legal_balls"].sum()
+    assert period["wickets"].sum() == season["wickets"].sum()
+    # The era table in docs/phase-analysis.md, Finding 1.
+    rates = period.set_index(["period", "phase"])["runs_per_over"]
+    assert [rates[("2008-2016", "powerplay")], rates[("2023-2026", "powerplay")]] == [7.41, 9.51]
+    assert [rates[("2008-2016", "death")], rates[("2023-2026", "death")]] == [9.7, 10.84]
 
 
 def test_snapshot_audit():

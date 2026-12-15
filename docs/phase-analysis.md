@@ -4,7 +4,7 @@ Source: the committed Cricsheet snapshot (1,243 matches, 2008-2026, through
 31 May 2026). Contains information from [Cricsheet](https://cricsheet.org/),
 under the [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/).
 
-Reproduce: `python src/analyze_phases.py` (tables in `results/`).
+Reproduce: `python src/analyze_phases.py` (three tables in `results/`).
 
 ## Method
 
@@ -52,4 +52,7 @@ adjusted for the rising scoring rate: 72 of the 114 matches with a 65+ score are
 ## Files
 
 - `results/phase_rates_by_season.csv`: season x phase runs, balls, wickets.
+- `results/phase_rates_by_period.csv`: the era table in Finding 1. Runs, legal
+  balls and wickets are summed over 2008-2016, 2017-2022 and 2023-2026 and
+  then divided, so each era is weighted by the cricket played in it.
 - `results/powerplay_score_vs_win.csv`: the table in Finding 2.
