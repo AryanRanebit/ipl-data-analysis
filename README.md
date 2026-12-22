@@ -19,7 +19,8 @@ matches - verified from the dataset fields).
   [venue and chasing findings](docs/venue-and-chasing-analysis.md).
   Scoring rate by season: `src/analyze_scoring.py`.
   Phase analysis (powerplay, middle, death overs):
-  [phase findings](docs/phase-analysis.md).
+  [phase findings](docs/phase-analysis.md). Strike rate and economy, adjusted
+  for the era a player played in: [rate analysis](docs/rate-analysis.md).
 - Stage 3 (done): [chart gallery](docs/chart-gallery.md) with ten charts -
   season coverage, outcomes, player rankings, team win shares, toss impact
   and strategy, venue chasing shares and scoring rate - plus the closing
@@ -46,14 +47,15 @@ python src/analyze_teams_toss.py # team win rates and toss impact
 python src/analyze_venues.py # exact venue labels and season chasing outcomes
 python src/analyze_scoring.py # scoring rate by season
 python src/analyze_phases.py # powerplay/middle/death rates and powerplay win shares
+python src/analyze_rates.py  # strike rate and economy, era-adjusted
 python src/plot_analysis.py  # ten headless PNG charts from the frozen snapshot
 python -m pytest -q          # calculation and snapshot checks
 ```
 
 To reproduce only the analysis, skip the download/build commands and run
 `src/analyze.py`, `src/analyze_bowling.py`, `src/analyze_teams_toss.py`,
-`src/analyze_venues.py`, `src/analyze_scoring.py` and `src/analyze_phases.py`
-on the committed CSVs. Fetching and rebuilding may
+`src/analyze_venues.py`, `src/analyze_scoring.py`, `src/analyze_phases.py` and
+`src/analyze_rates.py` on the committed CSVs. Fetching and rebuilding may
 change the snapshot, so review any data changes before replacing it.
 
 The processed CSVs under `data/processed/` are the frozen snapshot this
@@ -69,6 +71,7 @@ project's results are computed from.
 - `src/analyze_venues.py` - venue and season chasing/defending outcomes
 - `src/analyze_scoring.py` - scoring rate by season
 - `src/analyze_phases.py` - powerplay/middle/death rates by season and era, powerplay-score win shares
+- `src/analyze_rates.py` - batting strike rate and bowling economy with an era adjustment
 - `src/plot_analysis.py` - reproducible headless chart gallery
 - `tests/` - examples, input checks and independent CSV recounts
 
@@ -79,6 +82,7 @@ project's results are computed from.
 - `docs/team-and-toss-analysis.md` - team win rates, toss findings and limits
 - `docs/venue-and-chasing-analysis.md` - venue labels, chasing outcomes and limits
 - `docs/phase-analysis.md` - phase rates by era, powerplay-score win shares and limits
+- `docs/rate-analysis.md` - strike rate and economy, the era adjustment and its limits
 - `docs/chart-gallery.md` - chart previews, definitions and reproduction steps
 - `docs/final-findings.md` - closing measured findings, limits and resume bullet
 - `figures/` - ten generated PNG charts, not live IPL records
