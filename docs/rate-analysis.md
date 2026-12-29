@@ -91,6 +91,42 @@ Narine is also fifth on the batting strike-rate list, so the two tables agree
 on one unusual player: in this snapshot he is the only name near the top of
 both.
 
+## How much does the cut-off matter?
+
+The 1,000-ball cut-off is a choice. This section reruns the same rates at 500,
+1,000 and 2,000 balls to show what that choice does to the top of each table
+(`results/rate_cutoff_sensitivity.csv`, `python src/analyze_rate_sensitivity.py`).
+
+| Metric | 500 balls (140 batters / 152 bowlers) | 1,000 balls (88 / 85) | 2,000 balls (39 / 35) |
+| --- | --- | --- | --- |
+| Strike rate | TH David 177.08 | AD Russell 174.18 | AB de Villiers 151.69 |
+| Strike rate vs era | AD Russell +37.88 | AD Russell +37.88 | AB de Villiers +23.51 |
+| Economy | A Kumble 6.58 | M Muralitharan 6.68 | SP Narine 6.79 |
+| Economy vs era | SP Narine -1.63 | SP Narine -1.63 | SP Narine -1.63 |
+
+Read it honestly: **three of the four leaders change with the cut-off.**
+
+- The raw strike-rate leader is a different player at every cut-off. TH David
+  has 650 balls, so he leads at 500 and is out at 1,000; AB de Villiers, with
+  3,403 balls, is seventh on the 1,000 list and first on the 2,000 list.
+- The era-adjusted strike rate is stable between 500 and 1,000 (Russell) and
+  then changes at 2,000, where Russell no longer qualifies.
+- Raw economy moves from a 965-ball career (Kumble) to a 4,651-ball one
+  (Narine) as the cut-off rises, which is exactly the small-sample effect the
+  cut-off exists to control.
+- Only the era-adjusted economy leader is the same at all three cut-offs.
+  Sunil Narine is first on that measure whether the bar is 500 or 2,000 balls,
+  which is the one ranking in this analysis that does not depend on where the
+  line is drawn.
+
+So the earlier sentence in this document - that Russell "leads both the raw
+strike rate and the adjusted measure, so the raw leader is not an artefact of
+when he played" - is true only at the 1,000-ball cut-off. It is not a stable
+claim, and it should not be quoted as one. What survives the cut-off is the
+tier, not the name: the fastest scorers are finishers and openers who batted
+mostly after 2015, and the cheapest bowlers adjusted for era are spinners who
+bowled through the highest-scoring seasons.
+
 ## Limitations
 
 - The adjustment corrects for **when** a player played, not for **whom** they
@@ -99,7 +135,9 @@ both.
   does not separate them.
 - Minimum-workload cut-offs are choices, not natural boundaries. They are
   stated in the code (`MIN_BALLS_BATTER`, `MIN_BALLS_BOWLER`) and easy to
-  change; a lower cut-off adds short careers with extreme rates.
+  change. The section above measures what the choice does: three of the four
+  leaders change between 500 and 2,000 balls, so quote the tier rather than the
+  name unless the cut-off is stated with it.
 - No batting average is reported. Dismissals are attributed to the bowler and
   fielder in this data, and computing not-out status per batter is a separate
   piece of work, so only rate metrics appear here.

@@ -20,7 +20,8 @@ matches - verified from the dataset fields).
   Scoring rate by season: `src/analyze_scoring.py`.
   Phase analysis (powerplay, middle, death overs):
   [phase findings](docs/phase-analysis.md). Strike rate and economy, adjusted
-  for the era a player played in: [rate analysis](docs/rate-analysis.md).
+  for the era a player played in, with a check on how much the minimum-workload
+  cut-off changes the rankings: [rate analysis](docs/rate-analysis.md).
 - Stage 3 (done): [chart gallery](docs/chart-gallery.md) with ten charts -
   season coverage, outcomes, player rankings, team win shares, toss impact
   and strategy, venue chasing shares and scoring rate - plus the closing
@@ -48,6 +49,7 @@ python src/analyze_venues.py # exact venue labels and season chasing outcomes
 python src/analyze_scoring.py # scoring rate by season
 python src/analyze_phases.py # powerplay/middle/death rates and powerplay win shares
 python src/analyze_rates.py  # strike rate and economy, era-adjusted
+python src/analyze_rate_sensitivity.py # the same rates at 500/1,000/2,000 balls
 python src/plot_analysis.py  # ten headless PNG charts from the frozen snapshot
 python -m pytest -q          # calculation and snapshot checks
 ```
@@ -72,6 +74,7 @@ project's results are computed from.
 - `src/analyze_scoring.py` - scoring rate by season
 - `src/analyze_phases.py` - powerplay/middle/death rates by season and era, powerplay-score win shares
 - `src/analyze_rates.py` - batting strike rate and bowling economy with an era adjustment
+- `src/analyze_rate_sensitivity.py` - those rates at three different minimum workloads
 - `src/plot_analysis.py` - reproducible headless chart gallery
 - `tests/` - examples, input checks and independent CSV recounts
 
